@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "warren"
+version = "0.1.0"
+description = "Multi-hop retrieval over a typed knowledge graph -- GraphRAG for questions a flat vector search can't answer."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Naomy Tcheums", email = "naomytcheums@gmail.com" }]
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = ["networkx>=3.0"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1"]
+
+[project.urls]
+Homepage = "https://github.com/naomytcheums-dotcom/warren"
+Source = "https://github.com/naomytcheums-dotcom/warren"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,51 @@
+{
+  "entities": [
+    { "id": "rag-fastapi-assistant", "type": "project", "name": "rag-fastapi-assistant (Nova)" },
+    { "id": "agentfixture", "type": "library", "name": "agentfixture" },
+    { "id": "ragfixture", "type": "library", "name": "ragfixture" },
+    { "id": "voxbridge", "type": "project", "name": "voxbridge" },
+    { "id": "foothold", "type": "project", "name": "foothold" },
+    { "id": "crucible", "type": "project", "name": "crucible" },
+    { "id": "skein", "type": "project", "name": "skein" },
+    { "id": "llm-observatory", "type": "project", "name": "llm-observatory" },
+    { "id": "code-fix-agent", "type": "project", "name": "code-fix-agent" }
+  ],
+  "relations": [
+    {
+      "source": "agentfixture", "target": "rag-fastapi-assistant", "type": "EXTRACTED_FROM",
+      "note": "agentfixture's fakes and scoring logic were extracted from rag-fastapi-assistant's own test suite"
+    },
+    {
+      "source": "rag-fastapi-assistant", "target": "agentfixture", "type": "DEPENDS_ON",
+      "note": "rag-fastapi-assistant's injection_tests.py imports run_suite from agentfixture after the migration"
+    },
+    {
+      "source": "ragfixture", "target": "rag-fastapi-assistant", "type": "GENERALIZED_FROM",
+      "note": "ragfixture generalizes the evaluation methodology (including the regression-baseline check) built for rag-fastapi-assistant"
+    },
+    {
+      "source": "foothold", "target": "voxbridge", "type": "ATTACKS",
+      "note": "foothold's default target is voxbridge's actual system prompt and tool schema, mirrored in targets/voxbridge_target.py"
+    },
+    {
+      "source": "crucible", "target": "skein", "type": "BUILT_ON",
+      "note": "crucible's researcher/writer/verifier loop runs on skein's graph execution, checkpointing, and interrupt machinery"
+    },
+    {
+      "source": "llm-observatory", "target": "code-fix-agent", "type": "INTEGRATES_WITH",
+      "note": "src/integrations/code_fix_agent_adapter.py wraps code-fix-agent's call_agent() so every call is cost-tracked and guardrail-scanned"
+    },
+    {
+      "source": "llm-observatory", "target": "rag-fastapi-assistant", "type": "GENERALIZED_FROM",
+      "note": "llm-observatory's faithfulness judge generalizes the hallucination judge originally built for rag-fastapi-assistant"
+    },
+    {
+      "source": "agentfixture", "target": "ragfixture", "type": "SIBLING_OF",
+      "note": "same deterministic, no-live-API-call philosophy, applied to tool-routing instead of retrieval"
+    },
+    {
+      "source": "ragfixture", "target": "agentfixture", "type": "SIBLING_OF",
+      "note": "same deterministic, no-live-API-call philosophy, applied to retrieval instead of tool-routing"
+    }
+  ]
+}
