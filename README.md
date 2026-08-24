@@ -91,9 +91,21 @@ Q: what depends on rag-fastapi-assistant?
   entities matched: ['rag-fastapi-assistant']
   context an LLM prompt would receive:
     rag-fastapi-assistant (Nova) -[DEPENDS_ON]-> agentfixture
+    llm-observatory -[GENERALIZED_FROM]-> rag-fastapi-assistant (Nova)
     agentfixture -[EXTRACTED_FROM]-> rag-fastapi-assistant (Nova)
     ragfixture -[GENERALIZED_FROM]-> rag-fastapi-assistant (Nova)
-    llm-observatory -[GENERALIZED_FROM]-> rag-fastapi-assistant (Nova)
+    agentfixture -[SIBLING_OF]-> ragfixture
+    ragfixture -[SIBLING_OF]-> agentfixture
+
+Q: what would be affected if skein changed?
+  entities matched: ['skein']
+  context an LLM prompt would receive:
+    crucible -[BUILT_ON]-> skein
+
+Q: how are foothold and voxbridge connected?
+  entities matched: ['voxbridge', 'foothold']
+  context an LLM prompt would receive:
+    foothold -[ATTACKS]-> voxbridge
 
 Q: shortest path explaining how llm-observatory relates to skein
   no path found -- these two aren't connected in this graph
